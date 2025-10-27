@@ -106,16 +106,40 @@ AI_GATEWAY_API_KEY=your_api_key_here
       console.log("✅ Created .gitignore");
     }
 
+    // Create package.json if it doesn't exist
+    const packageJsonPath = path.join(cwd, "package.json");
+    try {
+      await fs.access(packageJsonPath);
+      console.log("✅ package.json already exists");
+    } catch {
+      const packageJson = {
+        name: path.basename(cwd),
+        version: "1.0.0",
+        private: true,
+        type: "module",
+        dependencies: {},
+      };
+      await fs.writeFile(
+        packageJsonPath,
+        JSON.stringify(packageJson, null, 2),
+        "utf-8"
+      );
+      console.log("✅ Created package.json");
+    }
+
     console.log("\n✨ DSPyGround initialized successfully!\n");
     console.log("Next steps:");
-    console.log("1. Copy .env.example to .env and add your API keys");
+    console.log("1. Install required dependencies:");
+    console.log("   npm install ai zod");
+    console.log("   (or: pnpm add ai zod / yarn add ai zod)");
+    console.log("2. Copy .env.example to .env and add your API keys");
     console.log(
       "   - AI_GATEWAY_API_KEY (required): https://vercel.com/docs/ai-gateway/getting-started"
     );
     console.log("   - OPENAI_API_KEY (optional): For voice feedback feature");
     console.log("   - OPENAI_BASE_URL (optional): For custom OpenAI endpoints");
-    console.log("2. Edit dspyground.config.ts to add your tools and prompts");
-    console.log("3. Run: npx dspyground dev");
+    console.log("3. Edit dspyground.config.ts to add your tools and prompts");
+    console.log("4. Run: npx dspyground dev");
     console.log("\n");
   } catch (error) {
     console.error("❌ Error initializing DSPyGround:", error);
