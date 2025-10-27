@@ -47,6 +47,23 @@ async function main() {
   console.log("   Copying public...");
   await copyDir(publicSrc, publicDest);
 
+  // Copy jiti to standalone node_modules
+  // This ensures jiti and its dependencies (including babel.cjs) are available at runtime
+  const jitiSrc = path.join(projectRoot, "node_modules", "jiti");
+  const jitiDest = path.join(
+    standaloneDir,
+    "node_modules",
+    "jiti"
+  );
+
+  console.log("   Copying jiti dependencies...");
+  try {
+    await copyDir(jitiSrc, jitiDest);
+    console.log("   ✓ jiti copied successfully");
+  } catch (err) {
+    console.warn("   ⚠️  Warning: Could not copy jiti:", err.message);
+  }
+
   console.log("✅ Standalone build prepared successfully!");
 }
 
